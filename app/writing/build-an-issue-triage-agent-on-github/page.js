@@ -2,6 +2,8 @@ import "../writing.css";
 import Link from "next/link";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
+import CodeBlock from "@/components/CodeBlock";
+import Icon from "@/components/Icon";
 
 const PATH = "/writing/build-an-issue-triage-agent-on-github";
 const TITLE = "Build an issue-triage agent on GitHub";
@@ -55,6 +57,7 @@ export default function Article() {
             flywheel that turns human corrections into better rules. All on stock GitHub.
           </p>
           <div className="byline">
+            <img className="avatar" src="/writing/avatar-nathan-obrien.jpg?v=3" alt="" width="34" height="34" />
             <b>Nathan O&rsquo;Brien</b>
             <time dateTime={PUBLISHED}>November 26, 2026</time>
           </div>
@@ -119,7 +122,7 @@ export default function Article() {
             needs a Copilot seat.
           </li>
         </ul>
-        <pre><code>{CODE_START}</code></pre>
+        <CodeBlock lang="shell" code={CODE_START} />
 
         <h2>Where it came from</h2>
         <p>
@@ -130,8 +133,8 @@ export default function Article() {
 
         <div className="article-foot">
           <div className="row">
-            <a href={REPO}>The tutorial on GitHub ↗</a>
-            <Link href="/writing">More writing</Link>
+            <a href={REPO}><Icon name="github" />The tutorial on GitHub<Icon name="external" size={13} className="ext" /></a>
+            <Link href="/writing"><Icon name="article" />More writing</Link>
           </div>
         </div>
       </article>

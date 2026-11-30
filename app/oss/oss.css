@@ -70,20 +70,4 @@
 .mt-home .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .mt-home .doc .lbl + .banner{margin-top:14px}
 
-/* code samples (components/CodeBlock.jsx) */
-.mt-home .doc .cb{margin:4px 0 18px;border-radius:12px;overflow:hidden;background:#1b1a14;border:1px solid #2c2a22;box-shadow:0 18px 40px -26px rgba(23,22,15,.55)}
-.mt-home .doc .cb-bar{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 16px;background:#24231b;border-bottom:1px solid #2f2d24;font-family:var(--mono);font-size:11.5px}
-.mt-home .doc .cb-lang{color:#f4f3ef;letter-spacing:.04em;font-weight:500}
-.mt-home .doc .cb-file{color:#9c978a}
-.mt-home .doc .cb-file::before{content:"·";margin-right:10px;color:#5b584e}
-.mt-home .doc .cb-copy{margin-left:auto;font-family:var(--mono);font-size:11px;color:#d7d3c7;background:transparent;border:1px solid #3d3a30;border-radius:6px;padding:4px 10px;cursor:pointer;min-height:28px}
-.mt-home .doc .cb-copy:hover{background:#34322a;color:#fff}
-.mt-home .doc .cb-copy:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
-.mt-home .doc .cb-pre{margin:0;padding:16px 18px 18px;background:transparent;border-radius:0;box-shadow:none;font-family:var(--mono);font-size:13.5px;line-height:1.65;color:#e8e5dc;overflow-x:auto;tab-size:4}
-.mt-home .doc .cb-pre code{background:none;padding:0;color:inherit;font-size:inherit}
-.mt-home .doc .cb-k{color:#f2a65a}
-.mt-home .doc .cb-s{color:#9fd98b}
-.mt-home .doc .cb-c{color:#8d897c;font-style:italic}
-.mt-home .doc .cb-n{color:#f7c873}
-.mt-home .doc .cb-f{color:#7dd3fc}
-.mt-home .doc .cb-y{color:#c4b5fd}
+/* code samples: app/codeblock.css (components/CodeBlock.jsx) */

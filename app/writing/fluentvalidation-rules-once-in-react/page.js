@@ -3,11 +3,14 @@ import Link from "next/link";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
 import { isListed } from "../posts";
+import CodeBlock from "@/components/CodeBlock";
+import Icon from "@/components/Icon";
+import ValidonceFlow from "@/components/ValidonceFlow";
 
 const PATH = "/writing/fluentvalidation-rules-once-in-react";
 const TITLE = "Write a FluentValidation rule once, enforce it in your React form";
 const DESCRIPTION =
-  "Cross-field validation rules written once in ASP.NET Core with FluentValidation, published in the OpenAPI document, and enforced unchanged in a React form with react-hook-form and Zod. A C# Advent 2026 post.";
+  "Form validation written once in ASP.NET Core with FluentValidation, published in the OpenAPI document, and enforced unchanged in a React form. For cross-field rules like required-when and date ranges. A C# Advent 2026 post.";
 const PUBLISHED = "2026-12-03";
 const PLAYGROUND = "https://playground.metatoy.com/?backend=aspnet&frontend=react";
 const DOCS = "https://validonce.metatoy.com";
@@ -115,9 +118,27 @@ if (!res.ok) {
   // { company: "Company is required on the Pro plan" }
 }`;
 
-function Code({ children }) {
-  return <pre><code>{children}</code></pre>;
-}
+const CODE_STALE_CS = `builder.Services.AddValidonce(o =>
+{
+    o.Rules = RulesMode.Enforce;      // Off (default), Report or Enforce
+    o.IncludeRulesWhenStale = true;   // send the current rules in the 412
+});`;
+
+const CODE_STALE_TS = `import { isStaleRules, liveRules, recoverStaleRules, rulesHeader } from "validonce";
+
+const live = liveRules(rules, { schema: "Signup" });   // rules the form can swap
+const schema = withRules(baseSchema, live, { messages });
+
+const res = await fetch("/signups", {
+  method: "POST",
+  headers: { "Content-Type": "application/json", ...rulesHeader(live) },
+  body: JSON.stringify(values),
+});
+const body = await res.json().catch(() => null);
+if (isStaleRules(res.status, body)) {
+  await recoverStaleRules(live, body);   // take the current rules from the 412
+  await form.trigger();                  // re-check what the user typed; nothing is lost
+}`;
 
 export default function Article() {
   return (
@@ -138,10 +159,11 @@ export default function Article() {
           <div className="lbl">Writing · C# Advent 2026</div>
           <h1>{TITLE}</h1>
           <p className="dek">
-            Cross-field rules defined once in ASP.NET Core, published in the OpenAPI document, and enforced unchanged in
+            Form validation written once in ASP.NET Core, published in the OpenAPI document, and enforced unchanged in
             the browser.
           </p>
           <div className="byline">
+            <img className="avatar" src="/writing/avatar-nathan-obrien.jpg?v=3" alt="" width="34" height="34" />
             <b>Nathan O&rsquo;Brien</b>
             <time dateTime={PUBLISHED}>December 3, 2026</time>
           </div>
@@ -153,17 +175,28 @@ export default function Article() {
         </p>
 
         <p>
-          Single-field validation travels well. A required field, a maximum length or a regex pattern lands in your
-          OpenAPI document as JSON Schema, and client generators turn it into form validation for free.
+          I saw this problem first-hand in my 11 years at BuzzFeed: the same form validation written once in the
+          backend and again in the frontend, and the two copies slowly drifting apart. Sharing one set of rules is the
+          kind of fix every team agrees would be nice and nobody gets to. It stuck with me. I wanted to fix it not only
+          for my future self, but to take a pass at solving it and share the result with the open-source community.
         </p>
         <p>
-          Cross-field rules don&rsquo;t travel at all. &ldquo;Company is required on the Pro plan.&rdquo; &ldquo;The
-          end date can&rsquo;t be before the start date.&rdquo; &ldquo;Give an email or a phone number.&rdquo; In
-          FluentValidation they&rsquo;re a <code>When</code> or a <code>GreaterThanOrEqualTo(x =&gt; x.Other)</code>,
-          and JSON Schema has no good way to say them. So the frontend writes them again:
+          Some form validation travels well. A required field, a maximum length or a pattern lands in your OpenAPI
+          document as JSON Schema, and client generators turn it into frontend checks for free.
         </p>
-        <Code>{CODE_BEFORE_CS}</Code>
-        <Code>{CODE_BEFORE_TS}</Code>
+        <p>Form validation that depends on more than one field doesn&rsquo;t travel at all. For example:</p>
+        <ul>
+          <li>Company is required when the user has selected the Pro plan.</li>
+          <li>The end date can&rsquo;t be before the start date.</li>
+          <li>The user must give an email or a phone number.</li>
+        </ul>
+        <p>
+          In FluentValidation that&rsquo;s a <code>When</code> or a{" "}
+          <code>GreaterThanOrEqualTo(x =&gt; x.Other)</code>, and JSON Schema has no good way to say it. So the
+          frontend writes it again:
+        </p>
+        <CodeBlock lang="csharp" code={CODE_BEFORE_CS} />
+        <CodeBlock lang="ts" code={CODE_BEFORE_TS} />
         <p>
           Two copies, two languages, two teams. They agree on the day they&rsquo;re written. Then someone changes one.
         </p>
@@ -171,7 +204,7 @@ export default function Article() {
         <h2>Rules as data</h2>
         <p>
           <a href={REPO}>validonce</a> is an open-source library that writes these rules once, on the server, as data.
-          There are five kinds, which cover most of what cross-field checks do in practice:
+          There are five kinds of rule. They cover most form validation that involves more than one field:
         </p>
         <ul>
           <li><b>required_when:</b> a field is required when a condition holds (<code>plan</code> is <code>&quot;pro&quot;</code>).</li>
@@ -183,24 +216,25 @@ export default function Article() {
         <p>
           The server enforces them, publishes them in the OpenAPI document under <code>x-validonce</code>, and every
           client evaluates the same rules with the same semantics: what counts as blank, no type coercion, dates
-          compared as dates. A shared conformance suite of 125 cases holds the C#, TypeScript, Python, Go and Java
+          compared as dates. A shared conformance suite of 131 cases holds the C#, TypeScript, Python, Go and Java
           evaluators to identical results.
         </p>
+        <ValidonceFlow />
 
         <h2>On the server: still FluentValidation</h2>
         <p>
           Install <code>Validonce.AspNetCore</code> and derive your validator from <code>ValidonceValidator&lt;T&gt;</code>,
-          which is a FluentValidation <code>AbstractValidator&lt;T&gt;</code>. Cross-field rules use two new methods;
-          everything else stays plain FluentValidation.
+          which is a FluentValidation <code>AbstractValidator&lt;T&gt;</code>. Validation
+          that involves more than one field uses two new methods. Everything else stays plain FluentValidation.
         </p>
-        <Code>{CODE_VALIDATOR}</Code>
+        <CodeBlock lang="csharp" code={CODE_VALIDATOR} />
         <p>Register it, and turn on the OpenAPI transformer:</p>
-        <Code>{CODE_REGISTER}</Code>
+        <CodeBlock lang="csharp" code={CODE_REGISTER} />
         <p>
           A request that breaks a rule gets a 422 with the usual problem details, plus a machine-readable list of what
           failed. And <code>/openapi/v1.json</code> now carries the rules, using the JSON names your API serializes:
         </p>
-        <Code>{CODE_OPENAPI}</Code>
+        <CodeBlock lang="json" code={CODE_OPENAPI} />
 
         <h2>In the browser: read the rules, don&rsquo;t rewrite them</h2>
         <p>
@@ -208,7 +242,7 @@ export default function Article() {
           <code>withRules</code>{" "}attaches them to an ordinary Zod schema. react-hook-form doesn&rsquo;t know anything
           changed.
         </p>
-        <Code>{CODE_REACT}</Code>
+        <CodeBlock lang="tsx" code={CODE_REACT} />
         <p>
           The messages are keys, so the browser can show its own wording and translations while the server stays
           language-neutral. Change the rule in C# and the form follows on the next load.
@@ -217,7 +251,56 @@ export default function Article() {
           The server is still the authority: a client can be old, or skip the check. Its 422 maps back onto the same
           fields with the same messages:
         </p>
-        <Code>{CODE_422}</Code>
+        <CodeBlock lang="ts" code={CODE_422} />
+
+        <h2>When the frontend is out of date</h2>
+        <p>
+          Sharing the rules fixes the copy problem and exposes a newer one: a frontend running old rules. A tab left open
+          over lunch, rules bundled into last week&rsquo;s build, a cached OpenAPI document, a mobile app nobody has
+          updated. You change a rule on the server, and those forms keep checking yesterday&rsquo;s version. The server
+          still rejects bad input, but the user sees errors their form never showed them.
+        </p>
+        <p>
+          New in validonce 0.6, the server can tell. Each client sends a hash of the rules it checked with, in a{" "}
+          <code>Validonce-Rules</code>{" "}header, and the server compares it with the rules it enforces. In report mode it
+          handles the request and flags it, so you can count stale clients first. In enforce mode it answers 412 before
+          your handler runs, with the current rules in the body:
+        </p>
+        <figure className="demo">
+          <img
+            src="/writing/validonce-stale-rules.gif"
+            width="460"
+            height="741"
+            alt="The validonce playground with an ASP.NET Core backend and a React form. First, report mode: the server's rule changes so Canada needs a postal code, the open tab keeps the old rules, and on submit the user gets a postal code error from the server that the form never showed. Then enforce mode: the same change, and on submit the server answers 412, the form swaps in the new rules, keeps the user's answers and highlights the postal code field."
+          />
+          <figcaption>
+            Report mode first, which is how production behaves today. Then enforce mode. Recorded on the{" "}
+            <a href={PLAYGROUND}>playground</a>.
+          </figcaption>
+        </figure>
+        <CodeBlock lang="csharp" code={CODE_STALE_CS} />
+        <p>
+          The browser swaps in the new rules and re-checks what the user already typed, so the new error shows up right
+          in the form, with no reload and no lost input:
+        </p>
+        <CodeBlock lang="ts" code={CODE_STALE_TS} />
+        <p>
+          The <a href={`${DOCS}/docs/keeping-clients-current`}>keeping clients current</a>{" "}guide covers the other five
+          backends, a grace period for the last release&rsquo;s rules, and a CI check that fails the build when bundled
+          rules drift. The playground&rsquo;s &ldquo;Simulate a rule change&rdquo; button shows it end to end.
+        </p>
+
+        <h2>One set of rules, every frontend</h2>
+        <p>
+          The same rule set runs in React, Angular, Vue and plain HTML forms, and every evaluator passes the same
+          conformance suite. So the checkout form, the admin tool built in another framework and the embedded widget
+          reject exactly the same inputs, with the same messages. The playground shows four frontends checking one set
+          of rules.
+        </p>
+        <p>
+          Mobile is next: React Native, Android and iOS clients are planned for the next release, held to the same
+          suite. A rule checked in your web app will give the same answer in your mobile app, down to the error message.
+        </p>
 
         <h2>What it won&rsquo;t do</h2>
         <p>
@@ -239,10 +322,14 @@ export default function Article() {
             <a href={`${DOCS}/docs/client-react`}>React guide</a> on the docs site.
           </li>
           <li>
-            Already have a pile of <code>When</code> clauses? The validonce Claude Code plugin finds your existing
-            cross-field checks and drafts the rules, and its full version proves nothing changed by running your old
+            Already have a pile of <code>When</code> clauses? The validonce Claude Code plugin finds them in the validators
+            you already have and drafts the rules, and its full version proves nothing changed by running your old
             validator against the new rules on generated inputs. See{" "}
             <a href={`${DOCS}/docs/agentic-migration`}>migrating with an agent</a>.
+          </li>
+          <li>
+            If you find this useful, please <a href={REPO}>give validonce a star on GitHub</a>. It helps other
+            developers find it.
           </li>
         </ul>
         <p>
@@ -252,9 +339,9 @@ export default function Article() {
 
         <div className="article-foot">
           <div className="row">
-            <a href={PLAYGROUND}>Open the playground ↗</a>
-            <a href={REPO}>validonce on GitHub ↗</a>
-            <Link href="/writing">More writing</Link>
+            <a href={PLAYGROUND}><Icon name="play" />Open the playground<Icon name="external" size={13} className="ext" /></a>
+            <a href={REPO}><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
+            <Link href="/writing"><Icon name="article" />More writing</Link>
           </div>
         </div>
       </article>
