@@ -9,7 +9,7 @@ export const POSTS = [
     dateText: "December 3, 2026",
     short: "Dec 2026",
     title: "Write a FluentValidation rule once, enforce it in your React form",
-    dek: "Cross-field rules defined once in ASP.NET Core, published in the OpenAPI document, and enforced unchanged in the browser. A C# Advent 2026 post.",
+    dek: "Form validation written once in ASP.NET Core, published in the OpenAPI document, and enforced unchanged in the browser. A C# Advent 2026 post.",
     listed: false, // pre-release; list on Dec 3 for C# Advent
   },
   {

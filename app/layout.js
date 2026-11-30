@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./tokens.css";
+import "./codeblock.css";
 import Script from "next/script";
 import { SITE } from "../lib/site.js";
 

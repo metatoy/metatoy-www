@@ -1,71 +1,53 @@
-"use client";
+import { codeToHtml } from "shiki";
+import CopyButton from "./CopyButton";
 
-import { useState } from "react";
+// A code sample: a title bar (language, optional file name, copy button) over the code.
+// Highlighting runs at build time with Shiki (the grammars VS Code uses), so the page ships
+// colored HTML and no highlighting JavaScript; only the copy button runs in the browser.
+// Styles: app/codeblock.css.
 
-// A code sample for the open-source pages: a title bar (language, optional file
-// name, copy button) over the code, with light, dependency-free highlighting.
-
-const KEYWORDS = {
-  csharp: ["public", "private", "sealed", "class", "record", "new", "var", "return", "using", "static", "void", "string", "if", "else", "await", "async"],
-  ts: ["import", "from", "export", "const", "let", "var", "await", "async", "return", "function", "new", "if", "else", "type"],
-  python: ["from", "import", "class", "def", "return", "None", "True", "False", "if", "else", "with", "as"],
-  shell: ["npm", "npx", "pnpm", "pip", "dotnet", "add", "install"],
+const LABEL = {
+  csharp: "C#",
+  ts: "TypeScript",
+  tsx: "TSX",
+  js: "JavaScript",
+  json: "JSON",
+  python: "Python",
+  shell: "Terminal",
+  bash: "Terminal",
 };
 
-const COMMENT = { csharp: "//", ts: "//", python: "#", shell: "#" };
-
-function tokenize(code, lang) {
-  const kw = new Set(KEYWORDS[lang] || []);
-  const c = COMMENT[lang] || "//";
-  const commentRe = c === "#" ? "#[^\\n]*" : "\\/\\/[^\\n]*";
-  const re = new RegExp(`(${commentRe})|("(?:[^"\\\\\\n]|\\\\.)*"|'(?:[^'\\\\\\n]|\\\\.)*'|\`[^\`]*\`)|(\\b\\d+(?:\\.\\d+)?\\b)|([A-Za-z_$][\\w$]*)`, "g");
-  const out = [];
-  let last = 0;
-  let m;
-  while ((m = re.exec(code))) {
-    if (m.index > last) out.push({ t: code.slice(last, m.index) });
-    const [tok, com, str, num, id] = m;
-    if (com) out.push({ t: tok, k: "c" });
-    else if (str) out.push({ t: tok, k: "s" });
-    else if (num) out.push({ t: tok, k: "n" });
-    else if (id) {
-      const next = code.slice(re.lastIndex).match(/^\s*\(/);
-      if (kw.has(id)) out.push({ t: tok, k: "k" });
-      else if (next) out.push({ t: tok, k: "f" });
-      else if (/^[A-Z]/.test(id) && lang !== "shell") out.push({ t: tok, k: "y" });
-      else out.push({ t: tok });
-    }
-    last = re.lastIndex;
-  }
-  if (last < code.length) out.push({ t: code.slice(last) });
-  return out;
+// Shiki writes the theme's background on <pre>; the block's own background replaces it.
+// Long lines wrap rather than scroll: each line carries its indent (--i), and the CSS hangs
+// a wrapped continuation 2ch past that indent, so the code's structure stays readable.
+function blockTransformer(text) {
+  const lines = text.split("\n");
+  return {
+    pre(node) {
+      delete node.properties.style;
+      node.properties.class = "cb-pre";
+    },
+    line(node, n) {
+      const indent = (lines[n - 1] || "").match(/^ */)[0].length;
+      node.properties.style = `--i:${indent + 2}ch`;
+    },
+  };
 }
 
-const LABEL = { csharp: "C#", ts: "TypeScript", python: "Python", shell: "Terminal" };
-
-export default function CodeBlock({ code, lang = "ts", file }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
-    } catch (e) {
-      setCopied(false);
-    }
-  };
+export default async function CodeBlock({ code, lang = "ts", file }) {
+  const text = code.replace(/\n+$/, "");
+  const highlighted = await codeToHtml(text, { lang, theme: "github-dark", transformers: [blockTransformer(text)] });
+  // Lines are display:block, so the newlines between them would add blank lines under pre-wrap.
+  const html = highlighted.replace(/<\/span>\n<span class="line"/g, '</span><span class="line"');
   return (
     <figure className="cb">
       <div className="cb-bar">
         <span className="cb-lang">{LABEL[lang] || lang}</span>
         {file ? <span className="cb-file">{file}</span> : null}
-        <button type="button" className="cb-copy" onClick={copy} aria-label={copied ? "Copied" : "Copy code"}>
-          {copied ? "Copied" : "Copy"}
-        </button>
+        <CopyButton text={text} />
       </div>
-      <pre className="cb-pre"><code>
-        {tokenize(code, lang).map((p, i) => (p.k ? <span key={i} className={`cb-${p.k}`}>{p.t}</span> : p.t))}
-      </code></pre>
+      {/* Shiki's output: escaped code wrapped in color spans, built from our own source strings. */}
+      <div className="cb-body" dangerouslySetInnerHTML={{ __html: html }} />
     </figure>
   );
 }
