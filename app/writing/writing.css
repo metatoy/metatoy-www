@@ -25,11 +25,11 @@
 
 /* Article column */
 .mt-writing .article{max-width:72ch;margin:0 auto;padding:64px var(--layout-gutter) 96px}
-.mt-writing .article-head{margin-bottom:44px}
+.mt-writing .article-head{margin-bottom:34px;padding-bottom:28px;border-bottom:1px solid var(--color-line)}
 .mt-writing .article-head .lbl{margin-bottom:18px}
-.mt-writing h1{font-family:var(--disp);font-weight:900;font-size:clamp(30px,4.6vw,52px);line-height:var(--leading-tight);letter-spacing:var(--tracking-tight);color:var(--color-ink);margin:0 0 18px;text-wrap:balance}
-.mt-writing .dek{font-size:var(--size-lead);color:var(--color-dim);margin:0;max-width:56ch}
-.mt-writing .byline{display:flex;gap:10px;align-items:center;margin-top:22px;font-family:var(--mono);font-size:13px;color:var(--color-faint)}
+.mt-writing h1{font-family:var(--disp);font-weight:900;font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:var(--tracking-tight);color:var(--color-ink);margin:0 0 18px;text-wrap:balance}
+.mt-writing .dek{font-size:var(--size-lead);line-height:1.45;color:var(--color-dim);margin:0;text-wrap:pretty}
+.mt-writing .byline{display:flex;gap:12px;align-items:center;margin-top:26px;font-family:var(--mono);font-size:13px;color:var(--color-faint)}
 .mt-writing .byline b{color:var(--color-dim);font-weight:500}
 
 .mt-writing .article h2{font-family:var(--disp);font-weight:800;font-size:26px;letter-spacing:-.01em;color:var(--color-ink);margin:52px 0 14px}
@@ -63,7 +63,7 @@
 }
 
 /* byline avatar; footer links with Phosphor icons (components/Icon.jsx) */
-.mt-writing .byline .avatar{width:34px;height:34px;margin:0;border-radius:50%;object-fit:cover;display:block;border:1px solid var(--color-line)}
+.mt-writing .byline .avatar{width:44px;height:44px;margin:0;border-radius:50%;object-fit:cover;display:block;border:1px solid var(--color-line)}
 .mt-writing .article-foot a{display:inline-flex;align-items:center;gap:7px}
 .mt-writing .article-foot a svg{flex:none}
 .mt-writing .article-foot a .ext{opacity:.7;margin-left:-2px}
@@ -132,3 +132,5 @@
 .mt-writing figure.demo{margin:8px auto 26px;max-width:460px;text-align:center}
 .mt-writing figure.demo img{display:block;width:100%;height:auto;margin:0;border-radius:12px;border:1px solid var(--color-line);box-shadow:0 18px 40px -28px rgba(23,22,15,.5)}
 .mt-writing figure.demo figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--color-faint);line-height:1.5}
+/* a short note above the first paragraph (an event credit, a series note) */
+.mt-writing .article p.event-note{font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--color-dim);background:var(--color-surface-2);border-radius:8px;padding:10px 14px;margin:0 0 28px}

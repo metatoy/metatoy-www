@@ -8,7 +8,7 @@ import Icon from "@/components/Icon";
 import ValidonceFlow from "@/components/ValidonceFlow";
 
 const PATH = "/writing/fluentvalidation-rules-once-in-react";
-const TITLE = "Write a FluentValidation rule once, enforce it in your React form";
+const TITLE = "Stop writing your FluentValidation rules twice";
 const DESCRIPTION =
   "Form validation written once in ASP.NET Core with FluentValidation, published in the OpenAPI document, and enforced unchanged in a React form. For cross-field rules like required-when and date ranges. A C# Advent 2026 post.";
 const PUBLISHED = "2026-12-03";
@@ -159,19 +159,19 @@ export default function Article() {
           <div className="lbl">Writing · C# Advent 2026</div>
           <h1>{TITLE}</h1>
           <p className="dek">
-            Form validation written once in ASP.NET Core, published in the OpenAPI document, and enforced unchanged in
-            the browser.
+            Write the rule once in ASP.NET Core. Your React form enforces the same rule, and catches up on its own
+            when the rule changes.
           </p>
           <div className="byline">
-            <img className="avatar" src="/writing/avatar-nathan-obrien.jpg?v=3" alt="" width="34" height="34" />
+            <img className="avatar" src="/writing/avatar-nathan-obrien.jpg?v=5" alt="" width="44" height="44" />
             <b>Nathan O&rsquo;Brien</b>
             <time dateTime={PUBLISHED}>December 3, 2026</time>
           </div>
         </div>
 
-        <p>
-          <i>This post is part of <a href="https://csadvent.christmas">C# Advent 2026</a>. Thanks to the organizers
-          for putting it together again.</i>
+        <p className="event-note">
+          This post is part of <a href="https://csadvent.christmas">C# Advent 2026</a>. Thanks to the organizers for
+          putting it together again.
         </p>
 
         <p>
