@@ -2,7 +2,7 @@ import "./writing.css";
 import Link from "next/link";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata } from "@/lib/site";
-import { POSTS } from "./posts";
+import { LISTED_POSTS } from "./posts";
 
 export const metadata = pageMetadata({
   title: "Writing",
@@ -26,7 +26,7 @@ export default function WritingIndex() {
       <div className="index">
         <div className="lbl" style={{ marginBottom: "18px" }}>Writing</div>
         <h1>Notes from the workshop</h1>
-        {POSTS.map((p) => (
+        {LISTED_POSTS.map((p) => (
           <div className="entry" key={p.slug}>
             <time dateTime={p.date}>{p.dateText}</time>
             <h2><Link href={`/writing/${p.slug}`}>{p.title}</Link></h2>
