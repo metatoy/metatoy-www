@@ -57,7 +57,7 @@ export default function Article() {
             flywheel that turns human corrections into better rules. All on stock GitHub.
           </p>
           <div className="byline">
-            <img className="avatar" src="/writing/avatar-nathan-obrien.jpg?v=3" alt="" width="34" height="34" />
+            <img className="avatar" src="/writing/avatar-nathan-obrien.jpg?v=5" alt="" width="44" height="44" />
             <b>Nathan O&rsquo;Brien</b>
             <time dateTime={PUBLISHED}>November 26, 2026</time>
           </div>
