@@ -143,7 +143,6 @@ if (isStaleRules(res.status, body)) {
 export default function Article() {
   return (
     <div className={`mt-writing ${archivo.variable} ${newsreader.variable} ${mono.variable}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <header className="nav">
         <div className="wrap">
           <Link className="logo" href="/">
@@ -170,8 +169,8 @@ export default function Article() {
         </div>
 
         <p className="event-note">
-          This post is part of <a href="https://csadvent.christmas">C# Advent 2026</a>. Thanks to the organizers for
-          putting it together again.
+          This post is part of the <a href="https://csadvent.christmas">2026 C# Advent calendar</a>: two C# posts a
+          day, December 1 to 25. Thanks to the organizers for putting it together.
         </p>
 
         <p>
@@ -345,6 +344,9 @@ export default function Article() {
           </div>
         </div>
       </article>
+      {/* Structured data last: text extractors that keep script contents (like the C# Advent blurb check)
+          would otherwise read this JSON before the post. */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
     </div>
   );
 }
