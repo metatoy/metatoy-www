@@ -10,7 +10,7 @@ export const POSTS = [
     short: "Dec 2026",
     title: "Stop writing your FluentValidation rules twice",
     dek: "Write the rule once in ASP.NET Core. Your React form enforces the same rule, and catches up on its own when the rule changes. A C# Advent 2026 post.",
-    listed: false, // pre-release; list on Dec 3 for C# Advent
+    listed: true,
   },
   {
     slug: "build-an-issue-triage-agent-on-github",
