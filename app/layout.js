@@ -8,6 +8,7 @@ const GA_ID = "G-DNW50VHNVC";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
+  alternates: { types: { "application/rss+xml": `${SITE.url}/writing/rss.xml` } },
   title: {
     default: "Metatoy: Build the tool, Ship the toy",
     template: `%s — ${SITE.name}`,

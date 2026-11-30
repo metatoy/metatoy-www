@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import HeroFX from "@/components/HeroFX";
 import HeaderNav from "@/components/HeaderNav";
 import Link from "next/link";
-import { POSTS } from "./writing/posts";
+import { LISTED_POSTS } from "./writing/posts";
 
 
 const STUDIO_TITLE = "Metatoy: Build the tool, Ship the toy";
@@ -209,7 +209,7 @@ export default function Home() {
         <section id="writing">
           <div className="sec-h"><h2>Writing</h2><Link className="lbl" href="/writing">All writing →</Link></div>
           <div className="ship">
-            {POSTS.map((p) => (
+            {LISTED_POSTS.map((p) => (
               <div className="r" key={p.slug}>
                 <time>{p.short}</time>
                 <span><b><Link href={`/writing/${p.slug}`}>{p.title}</Link></b></span>
