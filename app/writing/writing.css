@@ -130,7 +130,7 @@
 @media (min-width:1000px){.mt-writing .vf{margin-left:-64px;margin-right:-64px}}
 /* demo GIF figures */
 .mt-writing figure.demo{margin:8px auto 26px;max-width:460px;text-align:center}
-.mt-writing figure.demo img{display:block;width:100%;height:auto;margin:0;border-radius:12px;border:1px solid var(--color-line);box-shadow:0 18px 40px -28px rgba(23,22,15,.5)}
+.mt-writing figure.demo img,.mt-writing figure.demo video{display:block;width:100%;height:auto;margin:0;border-radius:12px;border:1px solid var(--color-line);box-shadow:0 18px 40px -28px rgba(23,22,15,.5)}
 .mt-writing figure.demo figcaption{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--color-faint);line-height:1.5}
 /* a short note above the first paragraph (an event credit, a series note) */
 .mt-writing .article p.event-note{font-family:var(--mono);font-size:13px;line-height:1.6;color:var(--color-dim);background:var(--color-surface-2);border-radius:8px;padding:10px 14px;margin:0 0 28px}

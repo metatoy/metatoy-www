@@ -4,6 +4,15 @@
 // true (or remove it) in a one-line PR.
 export const POSTS = [
   {
+    slug: "fastapi-react-shared-validation-rules",
+    date: "2026-12-10",
+    dateText: "December 10, 2026",
+    short: "Dec 2026",
+    title: "Tutorial: one set of validation rules for FastAPI and React",
+    dek: "Build a FastAPI backend and a React form that share their cross-field rules. Write the rule once on a Pydantic model; the form enforces it as you type, and server errors land on the right field.",
+    listed: false,
+  },
+  {
     slug: "fluentvalidation-rules-once-in-react",
     date: "2026-12-03",
     dateText: "December 3, 2026",
