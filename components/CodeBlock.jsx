@@ -12,6 +12,7 @@ const LABEL = {
   tsx: "TSX",
   js: "JavaScript",
   json: "JSON",
+  css: "CSS",
   python: "Python",
   shell: "Terminal",
   bash: "Terminal",
