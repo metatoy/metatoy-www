@@ -55,10 +55,10 @@ const OSS = [
   },
   {
     name: "Scout",
-    icon: "/brand/oss-scout-s4-small.svg",
+    icon: "/brand/oss-scout-icon.svg",
     meta: "contributor · scoutui/scout · MIT",
-    body: "Scout shows how a design system is used across every repo: which components, where, on which version. I added Angular support, 15 pull requests merged.",
-    subs: ["Angular templates", "installed libraries", "selector matching", "unused props"],
+    body: "Scout shows how a design system is used across every repo: which components, where, on which version. I added Angular support and built its new brand kit, 21 pull requests merged.",
+    subs: ["Angular templates", "installed libraries", "unused props", "brand kit"],
     page: "/oss/scout",
     gh: "https://github.com/scoutui/scout/pulls?q=is%3Apr+author%3Anhunsaker",
   },

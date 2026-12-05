@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Scout: design-system adoption, now with Angular",
   description:
-    "Scout is an open-source dashboard and CLI that shows how your design system is used across every repo. An introduction to the tool, and the Angular support Metatoy added (15 merged pull requests).",
+    "Scout is an open-source dashboard and CLI that shows how your design system is used across every repo. An introduction to the tool, and what Metatoy added: Angular support and the new brand kit (21 merged pull requests).",
   path: "/oss/scout",
 });
 
@@ -58,13 +58,13 @@ export default function ScoutPage() {
     <OssDoc>
       <div className="lbl">Open source · contributor</div>
       <h1 className="sr-only">Scout</h1>
-      <img className="banner" src="/brand/scout-s4-banner-light.svg" alt="Scout. See how your design system is used across every repo." width="1280" height="320" />
-      <p className="tagline">An open-source dashboard and command-line tool that shows how your design system is used across every repo. I added Angular support.</p>
+      <img className="banner" src="/brand/scout-banner-light.svg" alt="Scout. See how your design system is used across every repo." width="1280" height="320" />
+      <p className="tagline">An open-source dashboard and command-line tool that shows how your design system is used across every repo. I added Angular support and built its new brand kit.</p>
       <div className="facts">
         <span>scoutui/scout</span>
         <span>MIT</span>
         <span>React · Vue · Angular · web components</span>
-        <span>15 of my pull requests merged</span>
+        <span>21 of my pull requests merged</span>
       </div>
       <div className="cta">
         <a className="btn primary" href={DEMO}>Try the demo ↗</a>
@@ -114,22 +114,24 @@ npx scout scan --dry-run`} />
       </section>
 
       <section>
-        <h2>What I added: Angular</h2>
+        <h2>What I added: Angular, and a new brand</h2>
         <p>When I found Scout, it read React and Vue. A lot of enterprise design systems ship for Angular, and those teams had no way in. I proposed Angular support to the maintainer, who agreed to the scope, and built it as a series of small pull requests that could be reviewed and merged in order. The component screenshots above are an Angular app, ng-matero, read by that code.</p>
         <div className="stats">
-          <div className="stat"><div className="n">15</div><div className="k">pull requests merged, Nov 6–18, 2026</div></div>
-          <div className="stat"><div className="n">2</div><div className="k">more open for review</div></div>
+          <div className="stat"><div className="n">21</div><div className="k">pull requests merged, Nov 6 to Dec 3, 2026</div></div>
+          <div className="stat"><div className="n">1</div><div className="k">new brand kit: icon, wordmark, favicon, social card and banner</div></div>
           <div className="stat"><div className="n">1</div><div className="k">real Angular Material app scanned in CI on every change</div></div>
         </div>
         <p>The approach: read templates with Angular&rsquo;s own compiler, loaded from the repo being scanned rather than bundled; match components through Angular&rsquo;s selector rules, because design systems lean heavily on attribute selectors; and treat Angular as one more template language instead of a special case.</p>
-        <p><b>What the 15 merged pull requests cover:</b></p>
+        <p><b>What the 21 merged pull requests cover:</b></p>
         <ul>
           <li><b>Angular support end to end:</b> finding the components used in Angular templates, counting components that come from installed libraries such as a company design system, and opening Scout&rsquo;s scan format to any framework.</li>
-          <li><b>Accurate counts on real apps:</b> eight fixes for cases real Angular codebases hit, such as shared import lists, components exported under two names, attribute selectors and directives.</li>
+          <li><b>Accurate counts on real apps:</b> fixes for cases real Angular codebases hit, such as shared import lists, components exported under two names, attribute selectors and directives.</li>
           <li><b>A real app in CI:</b> ng-matero, an Angular Material app, is scanned on every change, so Angular support stays working.</li>
-          <li><b>Beyond Angular:</b> unused declared props on the dashboard&rsquo;s component list, and a React fix for children passed between a component&rsquo;s tags.</li>
+          <li><b>Declared props:</b> reading an Angular library component&rsquo;s inputs and their defaults, and React propTypes and defaultProps, as declared props.</li>
+          <li><b>Beyond Angular:</b> unused declared props on the dashboard&rsquo;s component list, and React fixes for children passed between a component&rsquo;s tags and props passed through createElement and Vue&rsquo;s h().</li>
+          <li><b>A new brand:</b> the maintainer picked a palette and a typeface in a public discussion, and I built the kit from it: the icon, the wordmark, the favicon, the docs social card and the README banner, now used in the dashboard and the docs. The banner at the top of this page is part of it.</li>
         </ul>
-        <p className="note">Two more are open for review. <a href={MY_PRS}>See every pull request on GitHub</a>.</p>
+        <p className="note"><a href={MY_PRS}>See every pull request on GitHub</a>.</p>
       </section>
 
       <section>
