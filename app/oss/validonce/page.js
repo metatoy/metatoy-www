@@ -41,6 +41,7 @@ export default function ValidoncePage() {
       <div className="cta">
         <a className="btn primary" href="https://playground.metatoy.com">▶ Try it in the playground</a>
         <a className="btn" href={GH}>GitHub ↗</a>
+        <a className="btn" href="https://github.com/sponsors/metatoy">♥ Sponsor ↗</a>
         <a className="btn" href="https://www.npmjs.com/package/validonce">npm ↗</a>
         <a className="btn" href="https://pypi.org/project/validonce/">PyPI ↗</a>
         <a className="btn" href="https://www.nuget.org/packages/Validonce.AspNetCore">NuGet ↗</a>
@@ -151,7 +152,7 @@ npm install validonce zod                 # browser, Fastify, NestJS`} />
 
       <section>
         <h2>License</h2>
-        <p>Apache-2.0, copyright 2026 Metatoy LLC. Contributions and issues are welcome on <a href={GH}>GitHub</a>.</p>
+        <p>Apache-2.0, copyright 2026 Metatoy LLC. Contributions and issues are welcome on <a href={GH}>GitHub</a>. If validonce saves your team time, you can <a href="https://github.com/sponsors/metatoy">sponsor its development</a>.</p>
       </section>
     </OssDoc>
   );
