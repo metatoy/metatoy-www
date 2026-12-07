@@ -2,7 +2,7 @@ import "../writing.css";
 import Link from "next/link";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
-import { isListed } from "../posts";
+import { isListed, shareMeta } from "../posts";
 import CodeBlock from "@/components/CodeBlock";
 import Icon from "@/components/Icon";
 import ValidonceFlow from "@/components/ValidonceFlow";
@@ -16,7 +16,7 @@ const PLAYGROUND = "https://playground.metatoy.com/?backend=aspnet&frontend=reac
 const DOCS = "https://validonce.metatoy.com";
 const REPO = "https://github.com/metatoy/validonce";
 
-const base = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, noindex: !isListed("fluentvalidation-rules-once-in-react") });
+const base = pageMetadata({ ...shareMeta("fluentvalidation-rules-once-in-react"), title: TITLE, description: DESCRIPTION, path: PATH, noindex: !isListed("fluentvalidation-rules-once-in-react") });
 export const metadata = {
   ...base,
   openGraph: { ...base.openGraph, type: "article", publishedTime: PUBLISHED, authors: ["Nathan O'Brien"] },
