@@ -56,3 +56,9 @@ export const LISTED_POSTS = POSTS.filter((p) => p.listed !== false);
 export function isListed(slug) {
   return LISTED_POSTS.some((p) => p.slug === slug);
 }
+
+// Link-preview metadata for a post: its share card (made by scripts/make-og.mjs) and its short dek.
+export function shareMeta(slug) {
+  const post = POSTS.find((p) => p.slug === slug);
+  return { image: `/og/writing/${slug}.png`, shareDescription: post?.dek };
+}

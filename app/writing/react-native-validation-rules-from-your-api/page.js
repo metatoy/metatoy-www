@@ -2,7 +2,7 @@ import "../writing.css";
 import Link from "next/link";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
-import { isListed } from "../posts";
+import { isListed, shareMeta } from "../posts";
 import CodeBlock from "@/components/CodeBlock";
 import Icon from "@/components/Icon";
 
@@ -18,7 +18,7 @@ const GUIDE = `${REPO}/blob/main/docs/client-react-native.md`;
 const EXAMPLE = `${REPO}/tree/main/examples/react-native-form`;
 const PLAYGROUND = "https://playground.metatoy.com";
 
-const base = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, noindex: !isListed(SLUG) });
+const base = pageMetadata({ ...shareMeta(SLUG), title: TITLE, description: DESCRIPTION, path: PATH, noindex: !isListed(SLUG) });
 export const metadata = {
   ...base,
   openGraph: { ...base.openGraph, type: "article", publishedTime: PUBLISHED, authors: ["Nathan O'Brien"] },

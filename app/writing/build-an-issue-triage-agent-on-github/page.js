@@ -1,6 +1,7 @@
 import "../writing.css";
 import Link from "next/link";
 import { archivo, newsreader, mono } from "@/lib/fonts";
+import { shareMeta } from "../posts";
 import { pageMetadata, SITE } from "@/lib/site";
 import CodeBlock from "@/components/CodeBlock";
 import Icon from "@/components/Icon";
@@ -12,7 +13,7 @@ const DESCRIPTION =
 const PUBLISHED = "2026-11-26";
 const REPO = "https://github.com/nhunsaker/github-triage-agent-tutorial";
 
-const base = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
+const base = pageMetadata({ ...shareMeta("build-an-issue-triage-agent-on-github"), title: TITLE, description: DESCRIPTION, path: PATH });
 export const metadata = {
   ...base,
   openGraph: { ...base.openGraph, type: "article", publishedTime: PUBLISHED, authors: ["Nathan O'Brien"] },
