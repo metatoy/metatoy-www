@@ -4,6 +4,24 @@
 // true (or remove it) in a one-line PR.
 export const POSTS = [
   {
+    slug: "react-native-validation-rules-from-your-api",
+    date: "2026-12-24",
+    dateText: "December 24, 2026",
+    short: "Dec 2026",
+    title: "Your mobile app is still running last month's validation rules",
+    dek: "On the web, a stale form fixes itself at the next page load. On a phone, old rules can stay installed for months. How to share your API's rules with a React Native app, and keep them current.",
+    listed: false,
+  },
+  {
+    slug: "tanstack-form-validation-rules-from-your-api",
+    date: "2026-12-17",
+    dateText: "December 17, 2026",
+    short: "Dec 2026",
+    title: "TanStack Form, with the validation rules your API already has",
+    dek: "Your server already knows that a field is required because of an earlier choice. Your TanStack Form can enforce the same rule without a second copy.",
+    listed: false,
+  },
+  {
     slug: "fastapi-react-shared-validation-rules",
     date: "2026-12-07",
     dateText: "December 7, 2026",
