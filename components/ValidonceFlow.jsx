@@ -51,11 +51,11 @@ export default function ValidonceFlow() {
           <div className="vf-h vf-h-client">03 · Every frontend</div>
           <div className="vf-card vf-client">
             <b className="vf-big">validonce runtime</b>
-            <span className="vf-item"><b>React</b><code>react-hook-form</code></span>
+            <span className="vf-item"><b>React</b><code>react-hook-form, TanStack Form</code></span>
+            <span className="vf-item"><b>React Native</b><code>Expo</code></span>
             <span className="vf-item"><b>Angular</b><code>Signal / Reactive Forms</code></span>
             <span className="vf-item"><b>Vue</b><code>VeeValidate</code></span>
             <span className="vf-item"><b>Web components</b><code>validonce/dom</code></span>
-            <span className="vf-item vf-next"><b>Mobile</b><code>next release</code></span>
           </div>
         </div>
       </div>
