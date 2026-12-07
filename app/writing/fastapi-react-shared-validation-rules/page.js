@@ -12,8 +12,8 @@ const PATH = `/writing/${SLUG}`;
 const TITLE = "Tutorial: one set of validation rules for FastAPI and React";
 const DESCRIPTION =
   "A step-by-step tutorial: build a FastAPI backend and a React form that share their cross-field validation rules. Write the rule once on a Pydantic model, publish it in OpenAPI, and enforce it in react-hook-form with Zod.";
-const PUBLISHED = "2026-12-10";
-const DATE_TEXT = "December 10, 2026";
+const PUBLISHED = "2026-12-07";
+const DATE_TEXT = "December 7, 2026";
 const PLAYGROUND = "https://playground.metatoy.com/?backend=fastapi&frontend=react";
 const DOCS = "https://validonce.metatoy.com";
 const REPO = "https://github.com/metatoy/validonce";
