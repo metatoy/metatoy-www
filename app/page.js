@@ -231,6 +231,7 @@ export default function Home() {
               metatoy — a studio of one, Minneapolis
             </span>
             <span><a href="https://github.com/metatoy">GitHub</a> · <a href="https://www.npmjs.com/org/sorb">npm</a></span>
+            <span>© 2026 Metatoy LLC · <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link></span>
           </div>
         </div>
       </footer>
