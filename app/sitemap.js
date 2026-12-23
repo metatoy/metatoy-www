@@ -8,6 +8,8 @@ export default function sitemap() {
     { url: `${SITE.url}/oss/validonce`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/oss/scout`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE.url}/writing`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE.url}/privacy`, lastModified: new Date("2026-12-23"), changeFrequency: "yearly", priority: 0.2 },
+    { url: `${SITE.url}/terms`, lastModified: new Date("2026-12-23"), changeFrequency: "yearly", priority: 0.2 },
     ...LISTED_POSTS.map((p) => ({
       url: `${SITE.url}/writing/${p.slug}`,
       lastModified: new Date(p.date),
