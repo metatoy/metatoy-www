@@ -14,8 +14,8 @@ export default function PrivacyPage() {
     <LegalDoc
       title="Privacy"
       dek="What Metatoy LLC collects on this website and in Metatoy Publish, and how to have it deleted."
-      effective="2026-12-23"
-      effectiveText="December 23, 2026"
+      effective="2026-12-27"
+      effectiveText="December 27, 2026"
     >
       <p>Metatoy LLC (“Metatoy”, “we”) is a software studio in Minnesota. This policy covers metatoy.com and Metatoy Publish. Our other products, such as Sorb, woords and TattleTown, have their own policies on their own sites.</p>
 
@@ -39,11 +39,15 @@ export default function PrivacyPage() {
       <h3>YouTube and Google</h3>
       <p>Metatoy Publish uses YouTube API Services to upload videos to a connected channel and to read that channel’s name and the status of those uploads. The <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies to that data. You can remove our access at any time in your <a href="https://myaccount.google.com/connections">Google Account settings</a>. We use information received from Google APIs only to provide this publishing feature, and our use follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
 
+      <h3>Pinterest</h3>
+      <p>Metatoy Publish uses the Pinterest API to publish Pins to a connected Pinterest account. It reads the account’s ID and username, to show which account is connected, and its public boards, so that we can choose where a Pin goes. We read the list of boards from Pinterest each time and don’t store the boards’ names. We store the ID of the board chosen for a post, and the ID and link of each Pin we publish. To publish images, we give Pinterest a web address where it can fetch them.</p>
+      <p>We don’t read an account’s followers, secret boards or messages, and we don’t sell information from Pinterest or use it for advertising. The <a href="https://policy.pinterest.com/en/privacy-policy">Pinterest Privacy Policy</a> applies to what Pinterest does with the data. You can review connected apps in the Security section of your Pinterest account settings.</p>
+
       <h3>Public conversations</h3>
       <p>Metatoy Publish can also look for public conversations about topics we work on, such as threads on Hacker News, so that a person here can join in. It may store the link, title, a short excerpt and the author’s public name.</p>
 
       <h3 id="data-deletion">Disconnecting and deleting</h3>
-      <p>You can disconnect a Facebook, Instagram, Threads, YouTube, TikTok, LinkedIn, X or other account at any time, in the platform’s own settings or by asking us. When an account is disconnected in Metatoy Publish, its tokens are deleted. To have the rest of an account’s data deleted, email {MAIL} from an address we can match to the account, or include its handle. We’ll delete it within 30 days and tell you when it’s done.</p>
+      <p>You can disconnect a Facebook, Instagram, Threads, YouTube, TikTok, LinkedIn, X, Pinterest or other account at any time, in the platform’s own settings or by asking us. When an account is disconnected in Metatoy Publish, its tokens are deleted. To have the rest of an account’s data deleted, email {MAIL} from an address we can match to the account, or include its handle. We’ll delete it within 30 days and tell you when it’s done.</p>
 
       <h2>Sharing</h2>
       <p>We don’t sell personal information. We share it only with the services named above, with the social platform an account belongs to when we publish there, and when the law requires it.</p>
