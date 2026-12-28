@@ -34,10 +34,14 @@ export default function PrivacyPage() {
         <li>the access tokens or keys that let it post, which are encrypted</li>
         <li>the posts, images and videos prepared for that account, and whether each one was published</li>
       </ul>
-      <p>We use this only to publish to the connected account and to keep a record of what was published. We don’t collect information about an account’s followers.</p>
+      <p>We use this only to publish to the connected account, to keep a record of what was published, and to see how posts do. We store how many followers an account has, but not who they are.</p>
+
+      <h3>Statistics</h3>
+      <p>For connected accounts we may also read the account’s own posts and their public counts, such as likes, replies, shares and views, and the number of followers. We keep each post’s date and link, for some platforms its first 140 characters, and daily readings of these counts, to see how our posts do. We don’t collect who liked, commented or follows.</p>
+      <p>When an account is disconnected, we delete this within about a day. Instagram, Facebook and Threads statistics are kept for up to 730 days.</p>
 
       <h3>YouTube and Google</h3>
-      <p>Metatoy Publish uses YouTube API Services to upload videos to a connected channel and to read that channel’s name and the status of those uploads. The <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies to that data. You can remove our access at any time in your <a href="https://myaccount.google.com/connections">Google Account settings</a>. We use information received from Google APIs only to provide this publishing feature, and our use follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+      <p>Metatoy Publish uses YouTube API Services to upload videos to a connected channel and to read that channel’s name, the status of those uploads, its videos with their views, likes and number of comments, and its number of subscribers. Data that YouTube no longer confirms is deleted within 30 days. The <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies to that data. You can remove our access at any time in your <a href="https://myaccount.google.com/connections">Google Account settings</a>. We use information received from Google APIs only to provide publishing and these statistics, and our use follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
 
       <h3>Pinterest</h3>
       <p>Metatoy Publish uses the Pinterest API to publish Pins to a connected Pinterest account. It reads the account’s ID and username, to show which account is connected, and its public boards, so that we can choose where a Pin goes. We read the list of boards from Pinterest each time and don’t store the boards’ names. We store the ID of the board chosen for a post, and the ID and link of each Pin we publish. To publish images, we give Pinterest a web address where it can fetch them.</p>
