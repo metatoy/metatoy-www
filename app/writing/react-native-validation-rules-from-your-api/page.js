@@ -1,5 +1,6 @@
 import "../writing.css";
 import Link from "next/link";
+import { linker, GITHUB_EVENT } from "../links";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
 import { isListed, shareMeta } from "../posts";
@@ -17,6 +18,7 @@ const REPO = "https://github.com/metatoy/validonce";
 const GUIDE = `${REPO}/blob/main/docs/client-react-native.md`;
 const EXAMPLE = `${REPO}/tree/main/examples/react-native-form`;
 const PLAYGROUND = "https://playground.metatoy.com";
+const t = linker("react-native-validation-rules-from-your-api");
 
 const base = pageMetadata({ ...shareMeta(SLUG), title: TITLE, description: DESCRIPTION, path: PATH, noindex: !isListed(SLUG) });
 export const metadata = {
@@ -125,7 +127,7 @@ export default function Article() {
           be months later. The server moves on, and thousands of phones keep enforcing the old rule.
         </p>
         <p>
-          I built <a href={REPO}>validonce</a>, an open-source library, so the rule is written once on the server and
+          I built <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="react-native-validation-rules-from-your-api" data-umami-event-spot="inline">validonce</a>, an open-source library, so the rule is written once on the server and
           every client reads it. As of 0.6.1 that includes React Native.
         </p>
 
@@ -198,27 +200,27 @@ export default function Article() {
         <h2>Try it</h2>
         <ul>
           <li>
-            <a href={GUIDE}>The React Native guide</a> has the full walkthrough, including tests with Jest and no device.
+            <a href={GUIDE} data-umami-event={GITHUB_EVENT} data-umami-event-post="react-native-validation-rules-from-your-api" data-umami-event-spot="try">The React Native guide</a> has the full walkthrough, including tests with Jest and no device.
           </li>
           <li>
-            <a href={EXAMPLE}>The example app</a> is an Expo app that talks to a live demo backend.{" "}
+            <a href={EXAMPLE} data-umami-event={GITHUB_EVENT} data-umami-event-post="react-native-validation-rules-from-your-api" data-umami-event-spot="try">The example app</a> is an Expo app that talks to a live demo backend.{" "}
             <code>pnpm --dir examples/react-native-form ios</code> opens it in the simulator.
           </li>
           <li>
-            <a href={PLAYGROUND}>The playground</a> shows the same rules running in web forms, with a button that
+            <a href={t(PLAYGROUND, "try")}>The playground</a> shows the same rules running in web forms, with a button that
             simulates a rule change on the server.
           </li>
         </ul>
         <p>
-          validonce is open source, Apache-2.0. If it&rsquo;s useful to you, a <a href={REPO}>star on GitHub</a> helps
+          validonce is open source, Apache-2.0. If it&rsquo;s useful to you, a <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="react-native-validation-rules-from-your-api" data-umami-event-spot="try">star on GitHub</a> helps
           other developers find it. And if you&rsquo;ve handled stale rules on mobile another way, I&rsquo;d like to hear
           how.
         </p>
 
         <div className="article-foot">
           <div className="row">
-            <a href={GUIDE}><Icon name="article" />React Native guide<Icon name="external" size={13} className="ext" /></a>
-            <a href={REPO}><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
+            <a href={GUIDE} data-umami-event={GITHUB_EVENT} data-umami-event-post="react-native-validation-rules-from-your-api" data-umami-event-spot="foot"><Icon name="article" />React Native guide<Icon name="external" size={13} className="ext" /></a>
+            <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="react-native-validation-rules-from-your-api" data-umami-event-spot="foot"><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
             <Link href="/writing"><Icon name="article" />More writing</Link>
           </div>
         </div>

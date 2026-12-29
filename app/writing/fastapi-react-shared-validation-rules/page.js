@@ -1,10 +1,12 @@
 import "../writing.css";
 import Link from "next/link";
+import { linker, GITHUB_EVENT } from "../links";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
 import { isListed, shareMeta } from "../posts";
 import CodeBlock from "@/components/CodeBlock";
 import Icon from "@/components/Icon";
+import TryItCallout from "@/components/TryItCallout";
 import ValidonceFlow from "@/components/ValidonceFlow";
 
 const SLUG = "fastapi-react-shared-validation-rules";
@@ -15,6 +17,7 @@ const DESCRIPTION =
 const PUBLISHED = "2026-12-07";
 const DATE_TEXT = "December 7, 2026";
 const PLAYGROUND = "https://playground.metatoy.com/?backend=fastapi&frontend=react";
+const t = linker("fastapi-react-shared-validation-rules");
 const DOCS = "https://validonce.metatoy.com";
 const REPO = "https://github.com/metatoy/validonce";
 const VIDEO = "/writing/validonce-fastapi-react.mp4";
@@ -315,7 +318,7 @@ export default function Article() {
           mark.
         </p>
         <p>
-          In this tutorial you&rsquo;ll fix both with <a href={REPO}>validonce</a>, an open-source library I built
+          In this tutorial you&rsquo;ll fix both with <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fastapi-react-shared-validation-rules" data-umami-event-spot="inline">validonce</a>, an open-source library I built
           for exactly this. You&rsquo;ll build a small sign-up API in FastAPI and a React form that reads its rules from
           the API, then change a rule in Python and watch the form follow. It takes about 20 minutes.
         </p>
@@ -330,10 +333,12 @@ export default function Article() {
           <li>Node.js 20 or later.</li>
           <li>Some familiarity with FastAPI and React. You don&rsquo;t need to know Zod or react-hook-form already.</li>
         </ul>
-        <p>
-          If you&rsquo;d rather see the result first, the <a href={PLAYGROUND}>playground</a> runs this exact pairing,
-          a FastAPI backend with a React form, in your browser.
-        </p>
+        <TryItCallout
+          post="fastapi-react-shared-validation-rules"
+          text="Rather see the result first? The playground runs this exact pairing, a FastAPI backend and a React form, in your browser."
+          playground={t(PLAYGROUND, "top")}
+          quickstart={t(`${DOCS}/docs/getting-started-fastapi`, "top")}
+        />
 
         <h2>Step 1: create the FastAPI app</h2>
         <p>Make a folder for the project with the API inside it, and install three packages:</p>
@@ -460,7 +465,7 @@ export default function Article() {
         <CodeBlock lang="python" file="api/main.py" code={CODE_ENFORCE_PY} />
         <p>
           The browser half is a few lines with <code>liveRules</code>{" "}and <code>recoverStaleRules</code>; the{" "}
-          <a href={`${DOCS}/docs/keeping-clients-current`}>keeping clients current</a>{" "}guide walks through it, and
+          <a href={t(`${DOCS}/docs/keeping-clients-current`, "inline")}>keeping clients current</a>{" "}guide walks through it, and
           the playground&rsquo;s &ldquo;Simulate a rule change&rdquo; button shows it end to end.
         </p>
 
@@ -478,17 +483,17 @@ export default function Article() {
           You don&rsquo;t have to move them by hand. The validonce Claude Code plugin reads your{" "}
           <code>@model_validator</code>s, drafts the matching rules, and then runs your old validator and the new rules
           side by side on generated inputs to show they agree. See{" "}
-          <a href={`${DOCS}/docs/agentic-migration`}>migrating with an agent</a>.
+          <a href={t(`${DOCS}/docs/agentic-migration`, "inline")}>migrating with an agent</a>.
         </p>
 
         <h2>Next steps</h2>
         <ul>
           <li>
-            <a href={PLAYGROUND}>The playground</a>: this FastAPI backend with React, Angular, Vue or a plain HTML form.
+            <a href={t(PLAYGROUND, "try")}>The playground</a>: this FastAPI backend with React, Angular, Vue or a plain HTML form.
           </li>
           <li>
-            <a href={`${DOCS}/docs/getting-started-fastapi`}>Getting started with FastAPI</a>{" "}and the{" "}
-            <a href={`${DOCS}/docs/client-react`}>React guide</a>, including the gotchas.
+            <a href={t(`${DOCS}/docs/getting-started-fastapi`, "try")}>Getting started with FastAPI</a>{" "}and the{" "}
+            <a href={t(`${DOCS}/docs/client-react`, "try")}>React guide</a>, including the gotchas.
           </li>
           <li>
             The same rules work from ASP.NET Core, Fastify, NestJS, Go and Spring Boot. The{" "}
@@ -496,19 +501,19 @@ export default function Article() {
             was a C# Advent post.
           </li>
           <li>
-            If this saved you a copy of your rules, please <a href={REPO}>star validonce on GitHub</a>. It helps other
+            If this saved you a copy of your rules, please <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fastapi-react-shared-validation-rules" data-umami-event-spot="try">star validonce on GitHub</a>. It helps other
             developers find it.
           </li>
         </ul>
         <p>
           validonce is Apache-2.0, on PyPI and npm as <code>validonce</code>. Issues and ideas are welcome on{" "}
-          <a href={REPO}>GitHub</a>.
+          <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fastapi-react-shared-validation-rules" data-umami-event-spot="try">GitHub</a>.
         </p>
 
         <div className="article-foot">
           <div className="row">
-            <a href={PLAYGROUND}><Icon name="play" />Open the playground<Icon name="external" size={13} className="ext" /></a>
-            <a href={REPO}><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
+            <a href={t(PLAYGROUND, "foot")}><Icon name="play" />Open the playground<Icon name="external" size={13} className="ext" /></a>
+            <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fastapi-react-shared-validation-rules" data-umami-event-spot="foot"><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
             <Link href="/writing"><Icon name="article" />More writing</Link>
           </div>
         </div>
