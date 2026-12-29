@@ -1,5 +1,6 @@
 import "../writing.css";
 import Link from "next/link";
+import { linker, GITHUB_EVENT } from "../links";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
 import { isListed, shareMeta } from "../posts";
@@ -14,6 +15,7 @@ const DESCRIPTION =
 const PUBLISHED = "2026-12-17";
 const DATE_TEXT = "December 17, 2026";
 const PLAYGROUND = "https://playground.metatoy.com/?backend=fastapi&frontend=tanstack";
+const t = linker("tanstack-form-validation-rules-from-your-api");
 const REPO = "https://github.com/metatoy/validonce";
 const GUIDE = `${REPO}/blob/main/docs/client-tanstack-form.md`;
 const EXAMPLE = `${REPO}/tree/main/examples/tanstack-form`;
@@ -123,7 +125,7 @@ export default function Article() {
           tells you everything is fine, and the server says no.
         </p>
         <p>
-          I built <a href={REPO}>validonce</a>, an open-source library, to get rid of the second copy. You write the rule
+          I built <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="tanstack-form-validation-rules-from-your-api" data-umami-event-spot="inline">validonce</a>, an open-source library, to get rid of the second copy. You write the rule
           once on the server, it travels in your OpenAPI document, and the form reads it from there. This post shows it
           with TanStack Form, which turned out to need no adapter at all.
         </p>
@@ -191,26 +193,26 @@ export default function Article() {
         <h2>Try it</h2>
         <ul>
           <li>
-            <a href={PLAYGROUND}>The playground</a> has TanStack Form as a frontend. Pick any backend and watch the same
+            <a href={t(PLAYGROUND, "try")}>The playground</a> has TanStack Form as a frontend. Pick any backend and watch the same
             rules run on both sides. Nothing to install.
           </li>
           <li>
-            <a href={GUIDE}>The TanStack Form guide</a> has the full version, including stale-rule recovery.
+            <a href={GUIDE} data-umami-event={GITHUB_EVENT} data-umami-event-post="tanstack-form-validation-rules-from-your-api" data-umami-event-spot="try">The TanStack Form guide</a> has the full version, including stale-rule recovery.
           </li>
           <li>
-            <a href={EXAMPLE}>The example form</a> is the complete app.
+            <a href={EXAMPLE} data-umami-event={GITHUB_EVENT} data-umami-event-post="tanstack-form-validation-rules-from-your-api" data-umami-event-spot="try">The example form</a> is the complete app.
           </li>
         </ul>
         <p>
           validonce is open source, Apache-2.0. If this saves you a copy of your rules, a{" "}
-          <a href={REPO}>star on GitHub</a> helps other developers find it. And if you&rsquo;ve solved this problem
+          <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="tanstack-form-validation-rules-from-your-api" data-umami-event-spot="try">star on GitHub</a> helps other developers find it. And if you&rsquo;ve solved this problem
           another way, I&rsquo;d like to hear how.
         </p>
 
         <div className="article-foot">
           <div className="row">
-            <a href={PLAYGROUND}><Icon name="play" />Open the playground<Icon name="external" size={13} className="ext" /></a>
-            <a href={REPO}><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
+            <a href={t(PLAYGROUND, "foot")}><Icon name="play" />Open the playground<Icon name="external" size={13} className="ext" /></a>
+            <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="tanstack-form-validation-rules-from-your-api" data-umami-event-spot="foot"><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
             <Link href="/writing"><Icon name="article" />More writing</Link>
           </div>
         </div>

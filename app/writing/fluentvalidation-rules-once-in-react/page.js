@@ -1,10 +1,12 @@
 import "../writing.css";
 import Link from "next/link";
+import { linker, GITHUB_EVENT } from "../links";
 import { archivo, newsreader, mono } from "@/lib/fonts";
 import { pageMetadata, SITE } from "@/lib/site";
 import { isListed, shareMeta } from "../posts";
 import CodeBlock from "@/components/CodeBlock";
 import Icon from "@/components/Icon";
+import TryItCallout from "@/components/TryItCallout";
 import ValidonceFlow from "@/components/ValidonceFlow";
 
 const PATH = "/writing/fluentvalidation-rules-once-in-react";
@@ -13,6 +15,7 @@ const DESCRIPTION =
   "Form validation written once in ASP.NET Core with FluentValidation, published in the OpenAPI document, and enforced unchanged in a React form. For cross-field rules like required-when and date ranges. A C# Advent 2026 post.";
 const PUBLISHED = "2026-12-03";
 const PLAYGROUND = "https://playground.metatoy.com/?backend=aspnet&frontend=react";
+const t = linker("fluentvalidation-rules-once-in-react");
 const DOCS = "https://validonce.metatoy.com";
 const REPO = "https://github.com/metatoy/validonce";
 
@@ -199,10 +202,16 @@ export default function Article() {
         <p>
           Two copies, two languages, two teams. They agree on the day they&rsquo;re written. Then someone changes one.
         </p>
+        <TryItCallout
+          post="fluentvalidation-rules-once-in-react"
+          text="See it before you read the rest: the playground runs this exact setup, an ASP.NET Core backend and a React form, in your browser."
+          playground={t(PLAYGROUND, "top")}
+          quickstart={t(`${DOCS}/docs/getting-started-aspnet`, "top")}
+        />
 
         <h2>Rules as data</h2>
         <p>
-          <a href={REPO}>validonce</a> is an open-source library that writes these rules once, on the server, as data.
+          <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fluentvalidation-rules-once-in-react" data-umami-event-spot="inline">validonce</a> is an open-source library that writes these rules once, on the server, as data.
           There are five kinds of rule. They cover most form validation that involves more than one field:
         </p>
         <ul>
@@ -274,7 +283,7 @@ export default function Article() {
           />
           <figcaption>
             Report mode first, which is how production behaves today. Then enforce mode. Recorded on the{" "}
-            <a href={PLAYGROUND}>playground</a>.
+            <a href={t(PLAYGROUND, "inline")}>playground</a>.
           </figcaption>
         </figure>
         <CodeBlock lang="csharp" code={CODE_STALE_CS} />
@@ -284,7 +293,7 @@ export default function Article() {
         </p>
         <CodeBlock lang="ts" code={CODE_STALE_TS} />
         <p>
-          The <a href={`${DOCS}/docs/keeping-clients-current`}>keeping clients current</a>{" "}guide covers the other five
+          The <a href={t(`${DOCS}/docs/keeping-clients-current`, "inline")}>keeping clients current</a>{" "}guide covers the other five
           backends, a grace period for the last release&rsquo;s rules, and a CI check that fails the build when bundled
           rules drift. The playground&rsquo;s &ldquo;Simulate a rule change&rdquo; button shows it end to end.
         </p>
@@ -313,33 +322,33 @@ export default function Article() {
         <h2>Try it</h2>
         <ul>
           <li>
-            <a href={PLAYGROUND}>The playground</a> runs a live ASP.NET Core backend with a React form; swap in
+            <a href={t(PLAYGROUND, "try")}>The playground</a> runs a live ASP.NET Core backend with a React form; swap in
             Angular, Vue or a plain HTML form, or a different backend, without changing the rules.
           </li>
           <li>
-            <a href={`${DOCS}/docs/getting-started-aspnet`}>Getting started with ASP.NET Core</a> and the{" "}
-            <a href={`${DOCS}/docs/client-react`}>React guide</a> on the docs site.
+            <a href={t(`${DOCS}/docs/getting-started-aspnet`, "try")}>Getting started with ASP.NET Core</a> and the{" "}
+            <a href={t(`${DOCS}/docs/client-react`, "try")}>React guide</a> on the docs site.
           </li>
           <li>
             Already have a pile of <code>When</code> clauses? The validonce Claude Code plugin finds them in the validators
             you already have and drafts the rules, and its full version proves nothing changed by running your old
             validator against the new rules on generated inputs. See{" "}
-            <a href={`${DOCS}/docs/agentic-migration`}>migrating with an agent</a>.
+            <a href={t(`${DOCS}/docs/agentic-migration`, "try")}>migrating with an agent</a>.
           </li>
           <li>
-            If you find this useful, please <a href={REPO}>give validonce a star on GitHub</a>. It helps other
+            If you find this useful, please <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fluentvalidation-rules-once-in-react" data-umami-event-spot="try">give validonce a star on GitHub</a>. It helps other
             developers find it.
           </li>
         </ul>
         <p>
           validonce is Apache-2.0, on NuGet as <code>Validonce.AspNetCore</code> and on npm as{" "}
-          <code>validonce</code>. Issues and ideas are welcome on <a href={REPO}>GitHub</a>.
+          <code>validonce</code>. Issues and ideas are welcome on <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fluentvalidation-rules-once-in-react" data-umami-event-spot="try">GitHub</a>.
         </p>
 
         <div className="article-foot">
           <div className="row">
-            <a href={PLAYGROUND}><Icon name="play" />Open the playground<Icon name="external" size={13} className="ext" /></a>
-            <a href={REPO}><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
+            <a href={t(PLAYGROUND, "foot")}><Icon name="play" />Open the playground<Icon name="external" size={13} className="ext" /></a>
+            <a href={REPO} data-umami-event={GITHUB_EVENT} data-umami-event-post="fluentvalidation-rules-once-in-react" data-umami-event-spot="foot"><Icon name="github" />validonce on GitHub<Icon name="external" size={13} className="ext" /></a>
             <Link href="/writing"><Icon name="article" />More writing</Link>
           </div>
         </div>
