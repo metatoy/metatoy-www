@@ -14,8 +14,8 @@ export default function PrivacyPage() {
     <LegalDoc
       title="Privacy"
       dek="What Metatoy LLC collects on this website and in Metatoy Publish, and how to have it deleted."
-      effective="2026-12-27"
-      effectiveText="December 27, 2026"
+      effective="2026-12-29"
+      effectiveText="December 29, 2026"
     >
       <p>Metatoy LLC (“Metatoy”, “we”) is a software studio in Minnesota. This policy covers metatoy.com and Metatoy Publish. Our other products, such as Sorb, woords and TattleTown, have their own policies on their own sites.</p>
 
@@ -34,6 +34,7 @@ export default function PrivacyPage() {
         <li>the access tokens or keys that let it post, which are encrypted</li>
         <li>the posts, images and videos prepared for that account, and whether each one was published</li>
       </ul>
+      <p>To show which account is which, Metatoy Publish also reads a connected account’s profile picture. It keeps the picture only in memory, for up to 24 hours.</p>
       <p>We use this only to publish to the connected account, to keep a record of what was published, and to see how posts do. We store how many followers an account has, but not who they are.</p>
 
       <h3>Statistics</h3>
